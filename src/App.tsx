@@ -72,16 +72,16 @@ const AGENCY_CONFIG = {
   email: 'awesomefashiononline@gmail.com',
   phones: {
     primary: {
-      label: 'Primary Contact',
-      number: '9009433331',
-      formatted: '+91 90094 33331',
-      telHref: 'tel:+919009433331'
+      label: 'Landline',
+      number: '07622-328000',
+      formatted: '07622-328000',
+      telHref: 'tel:07622328000'
     },
     alternate: {
-      label: 'Alternate Number',
+      label: 'WhatsApp',
       number: '9713433331',
       formatted: '+91 97134 33331',
-      telHref: 'tel:+919713433331'
+      telHref: 'https://wa.me/919713433331'
     },
     additional: {
       label: 'Additional Enquiry',
@@ -92,7 +92,7 @@ const AGENCY_CONFIG = {
   },
   whatsapp: {
     // Configurable WhatsApp number (country code + 10-digit primary number)
-    number: '919009433331',
+    number: '919713433331',
     defaultMessage:
       'Hello AFO Company, I am interested in your digital marketing services. Please share more information.',
     getUrl: (customMessage) => {
@@ -100,7 +100,7 @@ const AGENCY_CONFIG = {
         customMessage ||
           'Hello AFO Company, I am interested in your digital marketing services. Please share more information.'
       );
-      return `https://wa.me/919009433331?text=${msg}`;
+      return `https://wa.me/${AGENCY_CONFIG.whatsapp.number}?text=${msg}`;
     }
   },
   socialLinks: {
@@ -122,7 +122,7 @@ const AGENCY_CONFIG = {
     },
     whatsapp: {
       name: 'WhatsApp',
-      url: 'https://wa.me/919009433331?text=Hello%20AFO%20Company%2C%20I%20am%20interested%20in%20your%20digital%20marketing%20services.%20Please%20share%20more%20information.',
+      url: 'https://wa.me/919713433331?text=Hello%20AFO%20Company%2C%20I%20am%20interested%20in%20your%20digital%20marketing%20services.%20Please%20share%20more%20information.',
       configured: true
     }
   },
@@ -2663,6 +2663,8 @@ export default function App() {
             <span className="text-white/30">|</span>
             <a
               href={AGENCY_CONFIG.phones.alternate.telHref}
+              target="_blank"
+              rel="noopener noreferrer"
               className="hover:text-[#FFC928] transition"
             >
               {AGENCY_CONFIG.phones.alternate.number}
@@ -2911,6 +2913,8 @@ export default function App() {
                   </span>
                   <a
                     href={AGENCY_CONFIG.phones.alternate.telHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="font-bold text-white hover:text-[#FFC928]"
                   >
                     {AGENCY_CONFIG.phones.alternate.number}
